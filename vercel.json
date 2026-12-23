@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/admin", "destination": "/admin.html"},
+    {"source": "/admin/", "destination": "/admin.html"},
+    {"source": "/api/config", "destination": "/api/index?route=config"},
+    {"source": "/api/session", "destination": "/api/index?route=session"},
+    {"source": "/api/login", "destination": "/api/index?route=login"},
+    {"source": "/api/logout", "destination": "/api/index?route=logout"},
+    {"source": "/api/admin/config", "destination": "/api/index?route=admin-config"},
+    {"source": "/api/admin/image", "destination": "/api/index?route=admin-image"}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [
+      {"key": "X-Content-Type-Options", "value": "nosniff"},
+      {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
+      {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+      {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"},
+      {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: http: data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"}
+    ]}
+  ]
+}

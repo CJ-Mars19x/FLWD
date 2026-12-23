@@ -1,0 +1,9 @@
+.env
+.env.*
+data/
+tests/
+scripts/
+.git/
+README.md
+LICENSE
+dist/

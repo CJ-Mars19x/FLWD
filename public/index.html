@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An owner-managed hub for file downloads, updates and news.">
+  <meta name="color-scheme" content="light dark">
+  <title>FLWD • File Link Web Download</title>
+  <link rel="icon" type="image/png" href="assets/FLWD-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#downloads" aria-label="FLWD home">
+        <img class="brand-mark" src="/assets/FLWD-logo.png" alt="">
+        <span class="brand-word">FLWD<span class="brand-subtitle">File Link Web Download</span></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#downloads" data-nav="downloads">Download Pages</a>
+        <a href="#news" data-nav="news">Updates &amp; News</a>
+        <a href="#about" data-nav="about">About</a>
+      </nav>
+      <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to dark mode" title="Switch theme"><span id="theme-icon" aria-hidden="true"></span><span id="theme-label">Dark</span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#downloads" class="footer-brand"><img class="mini-mark" src="/assets/FLWD-logo.png" alt=""> FLWD</a>
+      <span>File Link Web Download</span>
+      <a href="#about">About this site</a><a class="owner-footer" href="/admin">Owner panel</a>
+    </div>
+  </footer>
+  <noscript><div class="no-script">Enable JavaScript to browse this download hub.</div></noscript>
+</body>
+</html>
