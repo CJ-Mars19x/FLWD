@@ -8,13 +8,13 @@
 
 FLWD lets creators publish download pages with links to files hosted elsewhere, without giving visitors access to the administration panel. It can run on your own computer or be deployed online using **Vercel + Supabase**.
 
-- **Version:** 3.0.1
+- **Version:** 3.0.2
 - **Project repository:** [CJ-Mars19x/FLWD](https://github.com/CJ-Mars19x/FLWD)
 - **License:** MIT (source code)
 
 ## Features
 
-- Download pages with titles, descriptions, tags, icons, thumbnails and external download links.
+- Download pages with titles, descriptions, tags, icons, thumbnails and external download links. An original blue and slate-gray download-arrow PNG is used when no custom icon is provided.
 - Searchable download catalog and Updates & News section.
 - YouTube video embeds and customizable social media links.
 - Light and dark themes, customizable website title and header color.
@@ -184,7 +184,8 @@ FLWD/
 ├── api/                  # Vercel function entry point
 ├── public/               # Website and owner panel
 │   ├── assets/
-│   │   └── FLWD-logo.png
+│   │   ├── FLWD-logo.png
+│   │   └── download-icon.png
 │   ├── index.html
 │   ├── admin.html
 │   └── flwd-source.zip   # Public source download

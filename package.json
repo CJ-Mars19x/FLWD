@@ -1,6 +1,6 @@
 {
   "name": "flwd",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "type": "module",
   "description": "Open-source owner-managed file link download hub. Local Node.js or Vercel + Supabase.",

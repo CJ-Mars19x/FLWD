@@ -10,7 +10,7 @@
   const root = document.documentElement;
   const demo = new URLSearchParams(location.search).get("preview") === "demo";
   const sampleDownloads = [{
-    id: "example-project", title: "Example Project", icon: "assets/FLWD-logo.png",
+    id: "example-project", title: "Example Project", icon: "",
     mainImage: "", images: [], youtube: "", tags: ["example", "demo"],
     links: [{label: "Download on Google Drive", url: ""}, {label: "Download on GitHub", url: ""}],
     description: "This is an example of a download page. Add your own project description, images, tags and external download links through your owner panel.\n\nExample download buttons are disabled because no actual files have been configured."
@@ -50,13 +50,14 @@
     return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' : "";
   }
   const folder = '<div class="empty-art" aria-hidden="true"><span class="folder-icon"></span></div>';
+  const DEFAULT_DOWNLOAD_ICON = "/assets/download-icon.png";
   const brand = '<img class="brand-mark" src="/assets/FLWD-logo.png" alt="">';
   function tags(d) { return arr(d.tags).filter(t => typeof t === "string" && t.trim()); }
   function tagMarkup(d) {
     const list = tags(d);
     return list.length ? '<div class="tags">' + list.map(t => '<span class="tag">'+esc(t)+'</span>').join("")+'</div>' : "";
   }
-  function itemIcon(d) { return '<span class="item-icon" aria-hidden="true">'+renderImage("/assets/FLWD-logo.png","")+renderImage(d.icon,"")+'</span>'; }
+  function itemIcon(d) { return '<span class="item-icon" aria-hidden="true">'+(renderImage(d.icon,"") || renderImage(DEFAULT_DOWNLOAD_ICON,""))+'</span>'; }
   function externalLink(label, url, cls = "secondary-button") {
     const u = safeURL(url);
     return u ? '<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>' : '<button type="button" class="'+cls+' disabled-link" disabled title="Link not configured">'+esc(label)+'</button>';
@@ -96,9 +97,15 @@
   }
   function attachImages(scope = document) {
     scope.querySelectorAll("img").forEach(img => {
-      const fail = () => img.remove();
-      img.addEventListener("error",fail,{once:true});
+      const fail = () => {
+        const fallback = new URL(DEFAULT_DOWNLOAD_ICON, location.href).href;
+        if (img.closest(".item-icon") && img.src !== fallback) {
+          img.addEventListener("error", () => img.remove(), {once:true});
+          img.src = fallback;
+        } else img.remove();
+      };
       if (img.complete && img.naturalWidth === 0) fail();
+      else img.addEventListener("error",fail,{once:true});
     });
   }
   function renderDownloads() {
