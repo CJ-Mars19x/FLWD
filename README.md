@@ -31,19 +31,19 @@ Click any screenshot to view it at full size.
 
 <table>
   <tr>
-    <td align="center"><a href="screenshots/screenshot%20%281%29.png"><img src="screenshots/screenshot%20%281%29.png" alt="FLWD screenshot 1" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%282%29.png"><img src="screenshots/screenshot%20%282%29.png" alt="FLWD screenshot 2" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%283%29.png"><img src="screenshots/screenshot%20%283%29.png" alt="FLWD screenshot 3" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%281%29.jpeg"><img src="screenshots/screenshot%20%281%29.jpeg" alt="FLWD screenshot 1" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%282%29.jpeg"><img src="screenshots/screenshot%20%282%29.jpeg" alt="FLWD screenshot 2" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%283%29.jpeg"><img src="screenshots/screenshot%20%283%29.jpeg" alt="FLWD screenshot 3" width="300"></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="screenshots/screenshot%20%284%29.png"><img src="screenshots/screenshot%20%284%29.png" alt="FLWD screenshot 4" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%285%29.png"><img src="screenshots/screenshot%20%285%29.png" alt="FLWD screenshot 5" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%286%29.png"><img src="screenshots/screenshot%20%286%29.png" alt="FLWD screenshot 6" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%284%29.jpeg"><img src="screenshots/screenshot%20%284%29.jpeg" alt="FLWD screenshot 4" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%285%29.jpeg"><img src="screenshots/screenshot%20%285%29.jpeg" alt="FLWD screenshot 5" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%286%29.jpeg"><img src="screenshots/screenshot%20%286%29.jpeg" alt="FLWD screenshot 6" width="300"></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="screenshots/screenshot%20%287%29.png"><img src="screenshots/screenshot%20%287%29.png" alt="FLWD screenshot 7" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%288%29.png"><img src="screenshots/screenshot%20%288%29.png" alt="FLWD screenshot 8" width="300"></a></td>
-    <td align="center"><a href="screenshots/screenshot%20%289%29.png"><img src="screenshots/screenshot%20%289%29.png" alt="FLWD screenshot 9" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%287%29.jpeg"><img src="screenshots/screenshot%20%287%29.jpeg" alt="FLWD screenshot 7" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%288%29.jpeg"><img src="screenshots/screenshot%20%288%29.jpeg" alt="FLWD screenshot 8" width="300"></a></td>
+    <td align="center"><a href="screenshots/screenshot%20%289%29.jpeg"><img src="screenshots/screenshot%20%289%29.jpeg" alt="FLWD screenshot 9" width="300"></a></td>
   </tr>
 </table>
 
