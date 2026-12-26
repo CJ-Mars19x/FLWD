@@ -102,7 +102,7 @@ npm start
 
 Sign in with the original password you created, **not the generated hash**. Press Ctrl+C in the terminal to stop the server.
 
-Local data is saved in `data/config.json` and `data/media/`. Keep private backups of this directory. Local data from FLWD v2 may be reused by copying the old data directory while the server is stopped; generate a new password hash separately.
+Local data is saved in `data/config.json` and `data/media/`. Keep private backups of this directory. Local data from old version of FLWD may be reused by copying the old data directory while the server is stopped; generate a new password hash separately.
 
 The local server listens on loopback by default. Optional settings include `PORT` and `FLWD_DATA_DIR`. Do not expose the local server publicly without an appropriately secured HTTPS reverse proxy and a correctly configured `FLWD_ORIGIN`.
 
