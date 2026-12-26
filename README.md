@@ -240,3 +240,7 @@ FLWD does not own or endorse every external download listed on independently ope
 <p align="center">
   <strong>FLWD — Share your files responsibly.</strong>
 </p>
+
+---
+
+Check out the official customized/separate version of FLWD from CJ-Mars19x: https://flwd-cjmars19x-sp.vercel.app/
