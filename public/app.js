@@ -50,12 +50,28 @@
     return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' : "";
   }
   const folder = '<div class="empty-art" aria-hidden="true"><span class="folder-icon"></span></div>';
+  const newspaper = '<div class="empty-art" aria-hidden="true"><img class="news-icon" src="/assets/news-icon.png" alt=""></div>';
   const DEFAULT_DOWNLOAD_ICON = "/assets/download-icon.png";
   const brand = '<img class="brand-mark" src="/assets/FLWD-logo.png" alt="">';
-  function tags(d) { return arr(d.tags).filter(t => typeof t === "string" && t.trim()); }
-  function tagMarkup(d) {
+  const TAG_PREVIEW_LIMIT = 3;
+  const tagKey = t => t.trim().toLowerCase();
+  function tags(d) {
+    const seen = new Set();
+    return arr(d.tags).filter(t => typeof t === "string").map(t => t.trim()).filter(t => {
+      const key = tagKey(t);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+  function tagBadges(list) { return list.map(t => '<span class="tag">'+esc(t)+'</span>').join(""); }
+  function tagMarkup(d, expandable = false) {
     const list = tags(d);
-    return list.length ? '<div class="tags">' + list.map(t => '<span class="tag">'+esc(t)+'</span>').join("")+'</div>' : "";
+    if (!list.length) return "";
+    const visible = list.slice(0,TAG_PREVIEW_LIMIT), extra = list.slice(TAG_PREVIEW_LIMIT);
+    const count = extra.length && !expandable ? '<span class="tag tag-count">+'+extra.length+' more</span>' : "";
+    const details = extra.length && expandable ? '<details class="extra-tags"><summary>'+extra.length+' more '+(extra.length===1?"tag":"tags")+'</summary><div class="tags">'+tagBadges(extra)+'</div></details>' : "";
+    return '<div class="tags">'+tagBadges(visible)+count+'</div>'+details;
   }
   function itemIcon(d) { return '<span class="item-icon" aria-hidden="true">'+(renderImage(d.icon,"") || renderImage(DEFAULT_DOWNLOAD_ICON,""))+'</span>'; }
   function externalLink(label, url, cls = "secondary-button") {
@@ -66,8 +82,8 @@
   function enterDemoURL() { const u = new URL(location.href); u.searchParams.set("preview","demo"); u.hash="downloads"; return u.href; }
   function notice() { return demo ? '<div class="demo-notice"><span>Example preview — no real downloads are listed.</span><a href="'+esc(exitDemoURL())+'">Return to live site</a></div>' : ""; }
   function frame(content) { return '<div class="wrap">'+notice()+content+'</div>'; }
-  function empty(title, desc = "", action = "") {
-    return '<div class="empty-state">'+folder+'<h3>'+esc(title)+'</h3>'+ (desc ? '<p>'+esc(desc)+'</p>' : '')+action+'</div>';
+  function empty(title, desc = "", action = "", art = folder) {
+    return '<div class="empty-state">'+art+'<h3>'+esc(title)+'</h3>'+ (desc ? '<p>'+esc(desc)+'</p>' : '')+action+'</div>';
   }
   function titleText() { return str(config.siteTitle) || "User's File Link Web Download"; }
   function hero() {
@@ -81,7 +97,7 @@
   }
   function filtered() {
     const q = state.search.trim().toLowerCase();
-    return downloadList.filter(d => (!state.tag || tags(d).includes(state.tag)) && (!q || [d.title,d.description,...tags(d)].map(str).join(" ").toLowerCase().includes(q)));
+    return downloadList.filter(d => (!state.tag || tags(d).some(t=>tagKey(t)===state.tag)) && (!q || [d.title,d.description,...tags(d)].map(str).join(" ").toLowerCase().includes(q)));
   }
   function updateCards() {
     const list = filtered(), results = document.querySelector("#results"), count = document.querySelector("#result-count");
@@ -109,12 +125,15 @@
     });
   }
   function renderDownloads() {
-    const allTags = [...new Set(downloadList.flatMap(tags))].sort((a,b)=>a.localeCompare(b));
-    main.innerHTML = frame(hero()+'<section class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><h2 id="catalog-title">Download Pages</h2><p id="result-count" aria-live="polite"></p></div><form class="search-form" id="search-form" role="search"><label class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input id="search-input" class="search-field" type="search" placeholder="Search downloads..." aria-label="Search downloads" value="'+esc(state.search)+'"></label><button class="primary-button" type="submit">Search</button></form></div>' + (allTags.length?'<div class="filters" aria-label="Filter download pages by tag"><button class="tag-filter" type="button" data-tag="" aria-pressed="'+(!state.tag)+'">All</button>'+allTags.map(t=>'<button class="tag-filter" type="button" data-tag="'+esc(t)+'" aria-pressed="'+(state.tag===t)+'">'+esc(t)+'</button>').join("")+'</div>':'') + '<div id="results"></div></section>');
+    const tagOptions = new Map();
+    for (const t of downloadList.flatMap(tags)) if (!tagOptions.has(tagKey(t))) tagOptions.set(tagKey(t),t);
+    const allTags = [...tagOptions].sort((a,b)=>a[1].localeCompare(b[1]));
+    main.innerHTML = frame(hero()+'<section class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><h2 id="catalog-title">Download Pages</h2><p id="result-count" aria-live="polite"></p></div><form class="search-form" id="search-form" role="search"><label class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input id="search-input" class="search-field" type="search" placeholder="Search downloads..." aria-label="Search downloads" value="'+esc(state.search)+'"></label><button class="primary-button" type="submit">Search</button></form></div>' + (allTags.length?'<div class="filters"><label for="tag-filter">Filter by tag</label><select id="tag-filter" class="tag-select"><option value="">All tags</option>'+allTags.map(([key,label])=>'<option value="'+esc(key)+'"'+(state.tag===key?' selected':'')+'>'+esc(label)+'</option>').join("")+'</select></div>':'') + '<div id="results"></div></section>');
     const input = document.querySelector("#search-input");
     input.addEventListener("input",() => { state.search=input.value; updateCards(); });
     document.querySelector("#search-form").addEventListener("submit", e=>{e.preventDefault();state.search=input.value;updateCards();});
-    main.querySelectorAll(".tag-filter").forEach(btn=>btn.addEventListener("click",()=>{state.tag=btn.dataset.tag;main.querySelectorAll(".tag-filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tag===state.tag)));updateCards();}));
+    const filter = document.querySelector("#tag-filter");
+    filter?.addEventListener("change",()=>{state.tag=filter.value;updateCards();});
     updateCards();
   }
   function mediaFor(d) {
@@ -142,7 +161,7 @@
     if (!d) { main.innerHTML=frame(empty("Download page not found","This page may have been removed.",'<a class="secondary-button" href="#downloads">Back to downloads</a>')); return; }
     const media=mediaFor(d), links=arr(d.links).filter(l=>l && str(l.label));
     state.media=0;state.playing=false;
-    main.innerHTML=frame('<div class="detail-nav"><a class="back" href="#downloads">‹ Back to Download Pages</a></div><div class="detail-layout '+(!media.length?'no-media':'')+'"><section id="detail-gallery" class="detail-gallery" aria-label="Project media"></section><section class="detail-panel"><div class="detail-title">'+itemIcon(d)+'<h1>'+esc(d.title)+'</h1></div>'+tagMarkup(d)+(links.length?'<div class="download-actions">'+links.map(l=>externalLink(l.label,l.url,"primary-button")).join("")+'</div>':'')+(links.some(l=>safeURL(l.url))?'<p class="external-note">Download links open the original hosting website in a new tab.</p>':'')+'</section></div>'+(str(d.description)?'<section class="description-panel"><h2>Description</h2><p class="prose">'+esc(d.description)+'</p></section>':''));
+    main.innerHTML=frame('<div class="detail-nav"><a class="back" href="#downloads">‹ Back to Download Pages</a></div><div class="detail-layout '+(!media.length?'no-media':'')+'"><section id="detail-gallery" class="detail-gallery" aria-label="Project media"></section><section class="detail-panel"><div class="detail-title">'+itemIcon(d)+'<h1>'+esc(d.title)+'</h1></div>'+tagMarkup(d,true)+(links.length?'<div class="download-actions">'+links.map(l=>externalLink(l.label,l.url,"primary-button")).join("")+'</div>':'')+(links.some(l=>safeURL(l.url))?'<p class="external-note">Download links open the original hosting website in a new tab.</p>':'')+'</section></div>'+(str(d.description)?'<section class="description-panel"><h2>Description</h2><p class="prose">'+esc(d.description)+'</p></section>':''));
     renderMedia(media,d.title);attachImages(main);
   }
   function formattedDate(date) {
@@ -150,7 +169,7 @@
     const d = new Date(date+"T12:00:00Z"); return isNaN(d.getTime()) ? date : new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"}).format(d);
   }
   function renderNews() {
-    main.innerHTML=frame(heading("Updates & News","Latest announcements and changes.")+(news.length?'<div class="news-list">'+news.map(n=>'<article class="news-item">'+(str(n.date)?'<time class="news-date" datetime="'+esc(n.date)+'">'+esc(formattedDate(n.date))+'</time>':'')+'<h2>'+esc(n.title)+'</h2>'+(str(n.text)?'<p class="prose">'+esc(n.text)+'</p>':'')+'</article>').join("")+'</div>':empty("There are no Updates & News messages from this website")));
+    main.innerHTML=frame(heading("Updates & News","Latest announcements and changes.")+(news.length?'<div class="news-list">'+news.map(n=>'<article class="news-item">'+(str(n.date)?'<time class="news-date" datetime="'+esc(n.date)+'">'+esc(formattedDate(n.date))+'</time>':'')+'<h2>'+esc(n.title)+'</h2>'+(str(n.text)?'<p class="prose">'+esc(n.text)+'</p>':'')+'</article>').join("")+'</div>':empty("There are no Updates & News messages from this website", "", "", newspaper)));
   }
   function renderAbout() {
     const socials=arr(config.socialLinks).filter(s=>s && str(s.label) && safeURL(s.url));
@@ -158,7 +177,7 @@
   }
   function route(scroll = true) {
     if (configUnavailable && !demo && location.hash !== "#about") {
-      main.innerHTML=frame(empty("Website content is temporarily unavailable","The server could not load the catalog. Try again in a moment.",'<button class="secondary-button" type="button" id="retry-catalog">Retry</button>'));
+      main.innerHTML=frame(empty("Website content is temporarily unavailable","The server could not load the catalog. Try again in a moment.",'<button class="secondary-button" type="button" id="retry-catalog">Retry</button>',location.hash==="#news"?newspaper:folder));
       document.querySelector("#retry-catalog").onclick=()=>location.reload();
       return;
     }
@@ -178,8 +197,8 @@
     const toggle=document.querySelector("#theme-toggle"), dark=theme==="dark";
     toggle.setAttribute("aria-label", dark?"Switch to light mode":"Switch to dark mode");
     toggle.title=dark?"Switch to light mode":"Switch to dark mode";
-    document.querySelector("#theme-label").textContent=dark?"Light":"Dark";
-    document.querySelector("#theme-icon").className=dark?"sun":"moon";
+    document.querySelector("#theme-label").textContent=dark?"Light mode":"Dark mode";
+    document.querySelector("#theme-icon").src=dark?"/assets/sun-icon.png":"/assets/moon-icon.png";
   }
   const pref = storageGet(), initial = ["light","dark"].includes(pref)?pref : config.defaultTheme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light") : config.defaultTheme === "dark" ? "dark":"light";
   applyTheme(initial);

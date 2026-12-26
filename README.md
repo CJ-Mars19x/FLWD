@@ -8,17 +8,18 @@
 
 FLWD lets creators publish download pages with links to files hosted elsewhere, without giving visitors access to the administration panel. It can run on your own computer or be deployed online using **Vercel + Supabase**.
 
-- **Version:** 3.0.2
+- **Version:** 3.0.3
 - **Project repository:** [CJ-Mars19x/FLWD](https://github.com/CJ-Mars19x/FLWD)
 - **License:** MIT (source code)
 
 ## Features
 
 - Download pages with titles, descriptions, tags, icons, thumbnails and external download links. An original blue and slate-gray download-arrow PNG is used when no custom icon is provided.
-- Searchable download catalog and Updates & News section.
+- Searchable download catalog with a compact tag dropdown and up to three visible tags per download card. Extra tags are still searchable and can be expanded on the download page.
+- Updates & News section, with a dedicated newspaper illustration.
 - YouTube video embeds and customizable social media links.
-- Light and dark themes, customizable website title and header color.
-- Owner-only administration panel at `/admin`.
+- Light and dark themes with clear moon-and-star and sun icons, customizable website title and header color.
+- Owner-only administration panel at `/admin`, with bundled PNG navigation and action icons for consistent display across devices.
 - Local server with persistent JSON and image storage.
 - Online server powered by Vercel and Supabase.
 - Server-side password verification, session management and login rate limiting.
@@ -139,7 +140,7 @@ Review your hosting providers' current plan limits and eligibility requirements 
 
 Only the authenticated owner can manage the site.
 
-- **Download Pages:** Create, edit and delete download pages and their file links.
+- **Download Pages:** Create, edit and delete download pages and their file links. Tag lists are collapsed by default when they contain more than three tags. All stored tags remain editable; one to three relevant tags is recommended.
 - **Updates & News:** Publish announcements and release information.
 - **Site Settings:** Change website title, creator name, theme, header color, About text and social media links.
 - **Images:** Upload PNG, JPEG, WebP or GIF images up to 4 MiB, or use supported external image URLs.
@@ -185,7 +186,11 @@ FLWD/
 ├── public/               # Website and owner panel
 │   ├── assets/
 │   │   ├── FLWD-logo.png
-│   │   └── download-icon.png
+│   │   ├── download-icon.png
+│   │   ├── news-icon.png
+│   │   ├── moon-icon.png
+│   │   ├── sun-icon.png
+│   │   └── admin-*-icon.png  # Seven owner-panel interface icons
 │   ├── index.html
 │   ├── admin.html
 │   └── flwd-source.zip   # Public source download

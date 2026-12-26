@@ -37,6 +37,14 @@ test("owner authentication, durable catalog, media, revision and origin checks",
     assert.deepEqual(iconBytes.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));
     assert.notDeepEqual(iconBytes,await readFile(new URL("../public/assets/FLWD-logo.png",import.meta.url)));
     assert.equal((await request("/assets/FLWD-logo.png")).status,200);
+    for(const name of ["news-icon.png","moon-icon.png","sun-icon.png",...["download","news","settings","website","signout","add","close"].map(n=>"admin-"+n+"-icon.png")]){
+      const response=await request("/assets/"+name);
+      assert.equal(response.status,200);
+      assert.equal(response.headers.get("content-type"),"image/png");
+      const bytes=Buffer.from(await response.arrayBuffer());
+      assert.deepEqual(bytes,await readFile(new URL("../public/assets/"+name,import.meta.url)));
+      assert.deepEqual(bytes.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));
+    }
     assert.match(publicScript,/https:\/\/github\.com\/CJ-Mars19x\/FLWD/);
     const initial=await (await request("/api/config")).json();
     assert.equal(initial.config.github,"https://github.com/CJ-Mars19x/FLWD");
